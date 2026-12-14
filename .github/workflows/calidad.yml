@@ -1,0 +1,106 @@
+name: Calidad de código - MundoFitness
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  calidad:
+    name: Validación integral del frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.21.0'
+          cache: npm
+
+      - name: Verificar versiones del entorno
+        run: |
+          node --version
+          npm --version
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Validar calidad del código con ESLint
+        run: npm run lint -- --max-warnings=0
+
+      - name: Auditar todas las dependencias
+        run: npm audit
+
+      - name: Auditar dependencias de producción
+        run: npm audit --omit=dev
+
+      - name: Ejecutar Jest y verificar cobertura
+        run: npm run test:coverage
+
+      - name: Verificar navegador Chrome
+        run: google-chrome --version
+
+      - name: Verificar instalación de Cypress
+        run: npx cypress verify
+
+      - name: Ejecutar pruebas End-to-End
+        run: |
+          npm run dev -- --host localhost --port 5173 --strictPort > vite.log 2>&1 &
+          SERVIDOR_PID=$!
+
+          trap 'kill "$SERVIDOR_PID" 2>/dev/null || true' EXIT
+
+          for intento in {1..60}; do
+            if curl --fail --silent http://localhost:5173/ > /dev/null; then
+              break
+            fi
+
+            sleep 1
+          done
+
+          curl --fail --silent http://localhost:5173/ > /dev/null
+
+          npm run test:e2e
+
+      - name: Compilar aplicación para producción
+        run: npm run build
+
+      - name: Verificar aislamiento de los mecanismos de prueba
+        run: |
+          if grep -R -q 'mundoFitnessMocks' dist/; then
+            echo "Error: se encontraron mecanismos de prueba en producción."
+            exit 1
+          fi
+
+          echo "Validación correcta: mecanismos de prueba ausentes en producción."
+
+      - name: Guardar informe de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobertura-jest
+          path: coverage/
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: Guardar capturas de errores de Cypress
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: errores-cypress
+          path: cypress/screenshots/
+          retention-days: 30
+          if-no-files-found: ignore          if-no-files-found: ignore
