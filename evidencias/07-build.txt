@@ -1,0 +1,19 @@
+
+> mundofitness-semana08@0.0.0 build
+> vite build
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 702 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                             1.17 kB │ gzip:   0.43 kB
+dist/assets/index-atiXKu9X.css              4.58 kB │ gzip:   1.61 kB
+dist/assets/rolldown-runtime-BLXQ4ufn.js    0.77 kB │ gzip:   0.44 kB
+dist/assets/index-aInt8CzM.js              19.93 kB │ gzip:   6.07 kB
+dist/assets/vendor-router-CSLv1K8_.js      37.64 kB │ gzip:  13.48 kB
+dist/assets/vendor-react-BKgmJiQj.js      218.21 kB │ gzip:  68.13 kB
+dist/assets/vendor-apollo-CONeL2Xp.js     330.83 kB │ gzip:  91.48 kB
+dist/assets/vendor-msw-HnW3KqOq.js        447.64 kB │ gzip: 167.06 kB
+
+✓ built in 388ms

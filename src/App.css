@@ -1,0 +1,433 @@
+/* Variables de color y estructura general */
+
+.app {
+  --bg: #f4f5ef;
+  --surface: #fff;
+  --ink: #18352d;
+  --muted: #52655b;
+  --line: #d9e1d7;
+  --accent: #c8f36b;
+
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tema oscuro */
+
+.app.dark {
+  --bg: #14221e;
+  --surface: #21342d;
+  --ink: #edf5e9;
+  --muted: #b8c9bf;
+  --line: #40554b;
+}
+
+/* Encabezado y navegación */
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px max(5vw, 20px);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-weight: 900;
+  letter-spacing: -1px;
+  text-decoration: none;
+  font-size: 24px;
+}
+
+.brand span {
+  color: #45864a;
+}
+
+.dark .brand span {
+  color: #c8f36b;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  font-weight: 650;
+  padding: 8px 0;
+}
+
+nav a.active {
+  border-bottom: 3px solid #72a84b;
+}
+
+/* Contenido principal y tipografía */
+
+main {
+  width: min(1180px, 90%);
+  margin: 0 auto;
+  padding: 48px 0 64px;
+  flex: 1;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -.045em;
+  margin: 16px 0 24px;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 12px 0;
+}
+
+p {
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.eyebrow {
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  color: var(--muted);
+}
+
+/* Sección principal de inicio */
+
+.hero {
+  background: #183e36;
+  color: #fff;
+  border-radius: 28px;
+  padding: clamp(24px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+}
+
+.hero p,
+.hero .eyebrow {
+  color: #d3e6d7;
+}
+
+.hero-art {
+  aspect-ratio: 1;
+  max-height: 300px;
+  border-radius: 50%;
+  border: 2px solid #c8f36b;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: repeating-linear-gradient(
+    135deg,
+    #234b40 0 12px,
+    #183e36 12px 24px
+  );
+}
+
+.hero-art span {
+  font-size: clamp(4rem, 10vw, 8rem);
+  font-weight: 900;
+  letter-spacing: -.12em;
+  color: #c8f36b;
+}
+
+.hero-art small {
+  letter-spacing: .12em;
+  color: #fff;
+}
+
+/* Botones principales y secundarios */
+
+.button,
+button {
+  display: inline-block;
+  background: #c8f36b;
+  color: #18352d;
+  border: 1px solid #9dc44e;
+  padding: 12px 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+/* Selector de tema claro y oscuro */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+
+.theme-toggle svg {
+  display: block;
+  pointer-events: none;
+}
+
+.theme-toggle:hover {
+  background: var(--accent);
+  color: #18352d;
+  border-color: #9dc44e;
+}
+
+.dark .theme-toggle {
+  color: #c8f36b;
+}
+
+.dark .theme-toggle:hover {
+  color: #18352d;
+}
+
+/* Cuadrícula general de inicio y catálogo */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.intro {
+  margin-top: 24px;
+}
+
+/* Tarjetas y etiquetas */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: .85rem;
+  color: var(--muted);
+  align-items: center;
+}
+
+.tag {
+  background: #dceec9;
+  color: #25492d;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-weight: 750;
+}
+
+/* Filtros, métricas y acciones */
+
+.filters,
+.metrics,
+.actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: end;
+}
+
+.filters {
+  margin: 24px 0;
+}
+
+.filters label:first-child {
+  flex: 1;
+}
+
+/* Formularios */
+
+label {
+  display: grid;
+  gap: 8px;
+  font-weight: 650;
+}
+
+input,
+select {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  min-width: 0;
+}
+
+/* Métricas del entrenamiento */
+
+.metrics span {
+  background: var(--surface);
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+/* Detalle del entrenamiento */
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.detail-grid li {
+  margin: 12px 0;
+}
+
+.detail-grid button {
+  margin-top: 18px;
+}
+
+/* Plan de entrenamiento */
+
+.plan-list {
+  display: grid;
+  gap: 12px;
+}
+
+.plan-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Indicadores de progreso */
+
+.progress-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.number {
+  font-size: 3rem;
+}
+
+/* Barra de avance del plan */
+
+.progress {
+  margin-top: 24px;
+}
+
+.progress progress {
+  display: block;
+  width: 100%;
+  height: 24px;
+  accent-color: #72a84b;
+  margin-top: 12px;
+}
+
+/* Pie de página */
+
+footer {
+  padding: 24px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+/* Accesibilidad y navegación mediante teclado */
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
+  left: 12px;
+  top: 12px;
+  background: white;
+  color: #18352d;
+  padding: 12px;
+  z-index: 10;
+}
+
+/* Diseño responsive de los indicadores de progreso */
+
+@media (max-width: 1024px) {
+  .progress-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Diseño responsive para pantallas intermedias */
+
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero,
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-art {
+    max-width: 220px;
+  }
+
+  header {
+    gap: 12px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+}
+
+/* Diseño responsive para dispositivos móviles */
+
+@media (max-width: 480px) {
+  .grid,
+  .progress-grid {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    padding-top: 28px;
+  }
+
+  nav {
+    font-size: .9rem;
+  }
+
+  .filters {
+    display: grid;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}

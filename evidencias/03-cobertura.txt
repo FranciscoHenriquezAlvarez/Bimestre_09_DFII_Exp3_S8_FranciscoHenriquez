@@ -1,0 +1,44 @@
+
+> mundofitness-semana08@0.0.0 test:coverage
+> jest --runInBand --coverage
+
+PASS src/test/App.test.jsx
+PASS src/test/Entrenamientos.test.jsx
+PASS src/test/servicio.test.js
+---------------------------|---------|----------|---------|---------|-------------------
+File                       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------------------|---------|----------|---------|---------|-------------------
+All files                  |     100 |      100 |     100 |     100 |                   
+ src                       |     100 |      100 |     100 |     100 |                   
+  App.jsx                  |     100 |      100 |     100 |     100 |                   
+ src/components            |     100 |      100 |     100 |     100 |                   
+  EntrenamientoCard.jsx    |     100 |      100 |     100 |     100 |                   
+ src/context               |     100 |      100 |     100 |     100 |                   
+  PlanProvider.jsx         |     100 |      100 |     100 |     100 |                   
+  plan.js                  |     100 |      100 |     100 |     100 |                   
+ src/data                  |     100 |      100 |     100 |     100 |                   
+  entrenamientos.js        |     100 |      100 |     100 |     100 |                   
+ src/graphql               |     100 |      100 |     100 |     100 |                   
+  client.js                |     100 |      100 |     100 |     100 |                   
+  queries.js               |     100 |      100 |     100 |     100 |                   
+ src/mocks                 |     100 |      100 |     100 |     100 |                   
+  handlers.js              |     100 |      100 |     100 |     100 |                   
+  server.js                |     100 |      100 |     100 |     100 |                   
+ src/pages                 |     100 |      100 |     100 |     100 |                   
+  Detalle.jsx              |     100 |      100 |     100 |     100 |                   
+  Entrenamientos.jsx       |     100 |      100 |     100 |     100 |                   
+  Inicio.jsx               |     100 |      100 |     100 |     100 |                   
+  MiPlan.jsx               |     100 |      100 |     100 |     100 |                   
+  NotFound.jsx             |     100 |      100 |     100 |     100 |                   
+  Progreso.jsx             |     100 |      100 |     100 |     100 |                   
+ src/services              |     100 |      100 |     100 |     100 |                   
+  entrenamientosService.js |     100 |      100 |     100 |     100 |                   
+ src/utils                 |     100 |      100 |     100 |     100 |                   
+  plan.js                  |     100 |      100 |     100 |     100 |                   
+---------------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 3 passed, 3 total
+Tests:       30 passed, 30 total
+Snapshots:   0 total
+Time:        4.457 s
+Ran all test suites.
