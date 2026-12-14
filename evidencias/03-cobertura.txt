@@ -3,8 +3,8 @@
 > jest --runInBand --coverage
 
 PASS src/test/App.test.jsx
-PASS src/test/Entrenamientos.test.jsx
 PASS src/test/servicio.test.js
+PASS src/test/Entrenamientos.test.jsx
 ---------------------------|---------|----------|---------|---------|-------------------
 File                       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 ---------------------------|---------|----------|---------|---------|-------------------
@@ -40,5 +40,5 @@ All files                  |     100 |      100 |     100 |     100 |
 Test Suites: 3 passed, 3 total
 Tests:       30 passed, 30 total
 Snapshots:   0 total
-Time:        4.457 s
+Time:        5.043 s
 Ran all test suites.

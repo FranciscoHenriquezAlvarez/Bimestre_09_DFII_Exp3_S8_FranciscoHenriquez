@@ -3,7 +3,7 @@
 > cypress run --browser chrome --headless
 
 
-==================================================================================
+===================================================================================================
 
   (Run Starting)
 
@@ -11,27 +11,27 @@
   │ Cypress:        16.5.1                                                                         │
   │ Browser:        Chrome 159 (headless)                                                          │
   │ Node Version:   v24.21.0 (/home/sandris/.nvm/versions/node/v24.21.0/bin/node)                  │
-  │ Specs:          1 found (mundofitness.cy.js)                                                   │
+  │ Specs:          2 found (mundofitness.cy.js, recuperacion.cy.js)                               │
   │ Searched:       cypress/e2e/**/*.cy.js                                                         │
   └────────────────────────────────────────────────────────────────────────────────────────────────┘
 
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                    
-  Running:  mundofitness.cy.js                                                              (1 of 1)
+
+  Running:  mundofitness.cy.js                                                              (1 of 2)
 
 
   MundoFitness: flujos principales
-    ✓ Explora el catálogo REST (1367ms)
-    ✓ Filtra por categoría (1534ms)
-    ✓ Busca y muestra resultados vacíos (732ms)
-    ✓ Consulta el detalle GraphQL (345ms)
-    ✓ Registra y conserva una sesión (814ms)
-    ✓ Completa una sesión y consulta el progreso (1014ms)
-    ✓ Elimina una sesión del plan (928ms)
-    ✓ Conserva el tema oscuro y permite volver al claro (510ms)
-    ✓ Revierte una sesión completada a pendiente (1001ms)
-    ✓ Calcula el progreso de múltiples sesiones (2055ms)
+    ✓ Explora el catálogo REST (1311ms)
+    ✓ Filtra por categoría (1045ms)
+    ✓ Busca y muestra resultados vacíos (725ms)
+    ✓ Consulta el detalle GraphQL (427ms)
+    ✓ Registra y conserva una sesión (1132ms)
+    ✓ Completa una sesión y consulta el progreso (1100ms)
+    ✓ Elimina una sesión del plan (1085ms)
+    ✓ Conserva el tema oscuro y permite volver al claro (602ms)
+    ✓ Revierte una sesión completada a pendiente (1051ms)
+    ✓ Calcula el progreso de múltiples sesiones (1856ms)
 
 
   10 passing (11s)
@@ -52,14 +52,44 @@
   └────────────────────────────────────────────────────────────────────────────────────────────────┘
 
 
-==================================================================================
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  recuperacion.cy.js                                                              (2 of 2)
+
+
+  MundoFitness: recuperación ante errores de API
+    ✓ Maneja un error REST y permite reintentar (1222ms)
+    ✓ Maneja un error GraphQL y permite reintentar (1012ms)
+
+
+  2 passing (2s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     2 seconds                                                                        │
+  │ Spec Ran:     recuperacion.cy.js                                                               │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+===================================================================================================
 
   (Run Finished)
 
 
-       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+       Spec                                              Tests  Passing  Failing  Pending  Skipped
   ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
   │ ✔  mundofitness.cy.js                       00:10       10       10        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  recuperacion.cy.js                       00:02        2        2        -        -        - │
   └────────────────────────────────────────────────────────────────────────────────────────────────┘
-    ✔  All specs passed!                        00:10       10       10        -        -        -  
+    ✔  All specs passed!                        00:12       12       12        -        -        -
 
