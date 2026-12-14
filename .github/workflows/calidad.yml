@@ -89,7 +89,7 @@ jobs:
 
       - name: Guardar informe de cobertura
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: cobertura-jest
           path: coverage/
@@ -98,7 +98,7 @@ jobs:
 
       - name: Guardar capturas de errores de Cypress
         if: failure()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: errores-cypress
           path: cypress/screenshots/
